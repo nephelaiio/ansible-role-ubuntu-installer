@@ -15,6 +15,7 @@ jobs:
     name: libvirt
     runs-on: libvirt
     strategy:
+      fail-fast: false
       matrix:
         partition_size:
           - 10

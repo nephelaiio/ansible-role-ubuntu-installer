@@ -21,5 +21,6 @@
       ansible.builtin.get_url:
         url: "{{ molecule_installer_url }}"
         dest: "{{ libvirt_path }}/{{ molecule_distro }}.iso"
+        mode: "u=rw,go=r"
       retries: 12
       delay: 10

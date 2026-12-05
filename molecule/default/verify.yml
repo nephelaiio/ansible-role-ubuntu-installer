@@ -35,12 +35,14 @@
         - name: Check passwordless sudo
           ansible.builtin.command: ls /
           become: true
+          changed_when: false
 
         - name: Gather partition info
           ansible.builtin.shell:
             cmd: "set -o pipefail && lsblk -l | grep /$"
             executable: /bin/bash
           register: lsblk_output
+          changed_when: false
 
         - name: Check static partitioning
           ansible.builtin.fail:

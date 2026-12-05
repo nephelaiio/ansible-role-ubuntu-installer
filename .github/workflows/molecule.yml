@@ -22,7 +22,6 @@ jobs:
           - 50
         distro:
           - jammy
-          - focal
           - noble
           - resolute
         partition_method:

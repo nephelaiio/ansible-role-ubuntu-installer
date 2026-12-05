@@ -34,7 +34,6 @@ Images are tested by provisioning kvm guests on github actions large runners
 Please make sure your environment has [docker](https://www.docker.com) installed in order to run role validation tests. Additional python dependencies are listed in the [requirements file](/requirements.txt)
 
 Role is tested using Github Actions running Ubuntu Focal. Target iso flavors are:
-  * Ubuntu Focal
   * Ubuntu Jammy
   * Ubuntu Noble
   

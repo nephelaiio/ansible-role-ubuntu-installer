@@ -35,12 +35,14 @@
         - name: Check passwordless sudo
           ansible.builtin.command: ls /
           become: true
+          changed_when: false
 
         - name: Gather partition info
           ansible.builtin.shell:
             cmd: "set -o pipefail && lsblk -l | grep /$"
             executable: /bin/bash
           register: lsblk_output
+          changed_when: false
 
         - name: Check static partitioning
           ansible.builtin.fail:
@@ -75,5 +77,19 @@
             root_size: "{{ root_device.size_total }}"
             root_threshold: "{{ (0.80 * (libvirt_guest_size | int)) | int }}"
 
+      rescue:
+        - name: Record guest verification failure
+          ansible.builtin.set_fact:
+            guest_verify_failed: true
+
 - name: Debug KVM guests
   ansible.builtin.import_playbook: nephelaiio.libvirt.debug
+
+- name: Fail on guest verification errors
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Fail on guest verification errors
+      ansible.builtin.fail:
+        msg: "Guest verification failed for {{ inventory_hostname }}, see debug output above"
+      when: guest_verify_failed | default(false) | bool
